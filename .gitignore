@@ -1,0 +1,6 @@
+# packaging output
+*.zip
+# patch/editor junk
+*.orig
+*.rej
+*~
