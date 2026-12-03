@@ -57,7 +57,7 @@ function mod:GetOptions()
 
 		--[[ Adds ]]--
 		246664, -- Annihilation
-		246686, -- Decimation
+		{246686, "SAY"}, -- Decimation -- BIGWIGS-LOCAL (7.3.5): SAY flag was missing, so the Say/SayCountdown calls were dead
 		{246698, "SAY"}, -- Demolish
 
 		--[[ Mythic ]]--
