@@ -921,20 +921,27 @@ do
 			local addonNameToHeader = {}
 			local defaultHeader
 			if value == "bigwigs" then
-				defaultHeader = C_ChatInfo and "BigWigs_BattleForAzeroth" or "BigWigs_Legion" -- XXX Temp
-				for i = 1, C_ChatInfo and 8 or 7 do -- XXX Temp
+				-- BIGWIGS-LOCAL (7.3.5 client): v98.1's C_ChatInfo test switches the tree to the Battle for
+				-- Azeroth header. Legion then falls through to GetAddOnEnableState(player, "BigWigs_Legion"),
+				-- and no addon by that name exists (Legion content ships as BigWigs_Nighthold, _TombOfSargeras,
+				-- _Antorus, _TrialOfValor, _Nightmare, _BrokenIsles, _ArgusInvasionPoints), so the Legion header
+				-- is marked disabled and every Legion zone is dropped from the tree -> blank panel. Pin the tree
+				-- to the Legion-era set (what v96 did) instead. Upstream's own fix (v99) instead tests the
+				-- "BigWigs" addon for the Legion header; see the note below.
+				defaultHeader = "BigWigs_Legion"
+				for i = 1, 7 do
 					local value = "BigWigs_" .. expansionHeader[i]
 					treeTbl[i] = {
 						text = EJ_GetTierInfo(i),
 						value = value,
-						enabled = (value == defaultHeader or GetAddOnEnableState(playerName, value) > 0),
+						enabled = (value == defaultHeader or GetAddOnEnableState(playerName, value == "BigWigs_Legion" and "BigWigs" or value) > 0), -- XXX temp
 					}
 					addonNameToHeader[value] = i
 				end
 			elseif value == "littlewigs" then
-				defaultHeader =  C_ChatInfo and "LittleWigs_BattleForAzeroth" or "LittleWigs_Legion" -- XXX Temp
+				defaultHeader = "LittleWigs_Legion" -- BIGWIGS-LOCAL (7.3.5 client): pinned to the Legion-era set, see above
 				local enabled = GetAddOnEnableState(playerName, "LittleWigs") > 0
-				for i = 1,  C_ChatInfo and 8 or 7 do -- XXX Temp
+				for i = 1, 7 do -- BIGWIGS-LOCAL (7.3.5 client)
 					local value = "LittleWigs_" .. expansionHeader[i]
 					treeTbl[i] = {
 						text = EJ_GetTierInfo(i),
