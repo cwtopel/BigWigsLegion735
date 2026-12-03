@@ -7,7 +7,7 @@ local bwFrame = CreateFrame("Frame")
 -- Generate our version variables
 --
 
-local BIGWIGS_VERSION = 98
+local BIGWIGS_VERSION = 99 -- BIGWIGS-LOCAL (7.3.5 fork): integer wire version; must be > upstream's 98 (both v98 and v98.1 broadcast 98) for the out-of-date nag to fire. See LOCAL-MODS/README.md
 local BIGWIGS_RELEASE_STRING, BIGWIGS_VERSION_STRING = "", ""
 local versionQueryString, versionResponseString = "Q^%d^%s", "V^%d^%s"
 
@@ -18,7 +18,7 @@ do
 	local RELEASE = "RELEASE"
 
 	local releaseType = RELEASE
-	local myGitHash = "375d5e5" -- The ZIP packager will replace this with the Git hash.
+	local myGitHash = "legion98.1" -- BIGWIGS-LOCAL (7.3.5 fork): build tag shown by /bwv and sent on the wire (stock v98.1 used "375d5e5"); the packager would normally overwrite this
 	local releaseString = ""
 	--[===[@alpha@
 	-- The following code will only be present in alpha ZIPs.
